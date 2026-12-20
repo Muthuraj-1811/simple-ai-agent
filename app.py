@@ -7,6 +7,21 @@ from typing import Any, Iterator
 import gradio as gr
 from dotenv import load_dotenv
 
+try:
+    import spaces
+except ImportError:
+    spaces = None
+
+
+def _register_gpu(fn):
+    return spaces.GPU(fn) if spaces is not None else fn
+
+
+@_register_gpu
+def _zerogpu_ready() -> str:
+    """Register a ZeroGPU handler so Hugging Face free Gradio Spaces boot cleanly."""
+    return "ready"
+
 from src.agent import (
     delete_thread_history,
     format_model_display_name,
