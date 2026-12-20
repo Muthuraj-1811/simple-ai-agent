@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data, uploaded files & SQLite databases
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
